@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo 90 — Estrazione e Cartellone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span>B</span>
+        </div>
+        <div class="brand-text">
+          <h1>Bingo <span class="accent">90</span></h1>
+          <p class="subtitle">Estrazione animata &amp; cartellone</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="historyBtn" class="icon-btn" type="button" title="Cronologia estrazioni" aria-label="Apri cronologia estrazioni">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+          <span class="btn-label">Cronologia</span>
+        </button>
+
+        <button id="voiceBtn" class="icon-btn" type="button" title="Attiva/Disattiva voce" aria-label="Attiva o disattiva voce virtuale" aria-pressed="true">
+          <svg id="voiceIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+          <svg id="voiceIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+            <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
+            <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+          <span class="btn-label">Voce</span>
+        </button>
+
+        <button id="soundBtn" class="icon-btn" type="button" title="Attiva/Disattiva audio" aria-label="Attiva o disattiva audio" aria-pressed="true">
+          <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="themeBtn" class="icon-btn" type="button" title="Cambia tema" aria-label="Cambia tema chiaro o scuro">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button id="resetBtn" class="icon-btn danger-ghost" type="button" title="Nuova partita" aria-label="Inizia una nuova partita">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Left: Extraction Stage -->
+      <section class="panel stage-panel" aria-label="Area estrazione numero">
+        <div class="stage-header">
+          <span id="statusPill" class="status-pill">Pronto per iniziare</span>
+          <span id="turnBadge" class="turn-badge">Turno 0 / 90</span>
+        </div>
+
+        <div class="orb-stage">
+          <div id="shockwaveRing" class="shockwave-ring" aria-hidden="true"></div>
+          <div id="shockwaveRing2" class="shockwave-ring ring-delay" aria-hidden="true"></div>
+
+          <div id="bingoOrb" class="bingo-orb idle" role="status" aria-live="polite" aria-atomic="true">
+            <div class="orb-gloss" aria-hidden="true"></div>
+            <div class="orb-inner-ring" aria-hidden="true"></div>
+            <span id="orbNumber" class="orb-number">—</span>
+          </div>
+        </div>
+
+        <p id="stageCaption" class="stage-caption">Premi il pulsante o barra spaziatrice per estrarre</p>
+
+        <!-- Primary Action -->
+        <div class="controls-stack">
+          <button id="drawBtn" class="draw-btn" type="button">
+            <span class="draw-btn-glow" aria-hidden="true"></span>
+            <span class="draw-btn-content">
+              <svg class="draw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span id="drawBtnText">Estrai numero</span>
+            </span>
+          </button>
+
+          <!-- Auto-draw row -->
+          <div class="auto-bar">
+            <button id="autoBtn" class="auto-btn" type="button" aria-pressed="false">
+              <span class="auto-dot" aria-hidden="true"></span>
+              <span id="autoBtnText">Auto-estrazione</span>
+            </button>
+            <div class="interval-control" aria-label="Intervallo auto-estrazione">
+              <label for="intervalSelect">Ogni</label>
+              <select id="intervalSelect">
+                <option value="2500">2.5s</option>
+                <option value="4000" selected>4s</option>
+                <option value="6000">6s</option>
+                <option value="10000">10s</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-block">
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-label">Estratti</span>
+              <span id="drawnCount" class="stat-value red-text">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Rimanenti</span>
+              <span id="remainingCount" class="stat-value">90</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Progresso</span>
+              <span id="progressPercent" class="stat-value">0%</span>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="progressTrack">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Recent History -->
+        <div class="recent-section">
+          <div class="recent-header">
+            <h2>Ultimi estratti</h2>
+            <span class="recent-hint">Più recente a sinistra</span>
+          </div>
+          <div id="recentStrip" class="recent-strip" aria-label="Ultimi numeri estratti">
+            <p class="empty-recent">Nessun numero estratto finora</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Cartellone (1-90) -->
+      <section class="panel board-panel" aria-label="Cartellone Bingo 1 a 90">
+        <div class="board-header">
+          <div>
+            <h2>Cartellone</h2>
+            <p class="board-subtitle">I numeri estratti sono evidenziati in <span class="red-inline">rosso</span></p>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span class="legend-item">
+              <span class="legend-swatch swatch-idle"></span>
+              Da estrarre
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch swatch-drawn"></span>
+              Estratto
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch swatch-latest"></span>
+              Ultimo
+            </span>
+          </div>
+        </div>
+
+        <div id="bingoBoard" class="bingo-board" role="grid" aria-label="Numeri da 1 a 90">
+          <!-- Populated by script.js -->
+        </div>
+
+        <div class="board-footer">
+          <span id="cellInspector" class="cell-inspector">Passa o clicca su un numero estratto per vederne il turno</span>
+          <span class="shortcut-tip"><kbd>Spazio</kbd> estrai</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </div>
+      <h3 id="resetModalTitle">Iniziare una nuova partita?</h3>
+      <p>Tutti i numeri segnati sul cartellone e la cronologia verranno azzerati.</p>
+      <div class="modal-actions">
+        <button id="cancelResetBtn" class="modal-btn secondary" type="button">Annulla</button>
+        <button id="confirmResetBtn" class="modal-btn primary" type="button">Nuova partita</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full History Modal -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header-row">
+        <div>
+          <h3 id="historyModalTitle">Cronologia estrazioni</h3>
+          <p id="historyModalCount" class="modal-sub">0 numeri estratti</p>
+        </div>
+        <button id="closeHistoryBtn" class="icon-btn" type="button" aria-label="Chiudi cronologia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="history-search-row">
+        <input id="historySearch" type="number" min="1" max="90" placeholder="Cerca un numero (1–90)..." aria-label="Cerca un numero nella cronologia" />
+        <span id="historySearchResult" class="history-search-result"></span>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-recent">Nessun numero ancora estratto.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Game Toast/Modal -->
+  <div id="completeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="completeModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon celebration" aria-hidden="true">🎉</div>
+      <h3 id="completeModalTitle">Tutti i 90 numeri estratti!</h3>
+      <p>Il tabellone è completo. Vuoi cominciare subito una nuova partita?</p>
+      <div class="modal-actions">
+        <button id="closeCompleteBtn" class="modal-btn secondary" type="button">Guarda cartellone</button>
+        <button id="restartCompleteBtn" class="modal-btn primary" type="button">Nuova partita</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
